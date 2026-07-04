@@ -3,7 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import morgan from 'morgan';
-import { env } from './config/env.js';
+import { env } from './config/env';
 import { requestLogger } from './middleware/requestLogger.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import ipRoutes from './modules/ip/routes.js';
@@ -13,7 +13,7 @@ const app = express();
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
-app.use(morgan('dev'));
+app.use(morgan('combined'));
 app.use(requestLogger);
 
 const limiter = rateLimit({
