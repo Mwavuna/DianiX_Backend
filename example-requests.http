@@ -1,0 +1,41 @@
+### Health
+GET http://localhost:4000/health
+
+### List IPs
+GET http://localhost:4000/ips
+
+### Get one IP
+GET http://localhost:4000/ips/1
+
+### Create IP
+POST http://localhost:4000/ips
+Content-Type: application/json
+
+{
+  "ipAddress": "192.168.1.10",
+  "status": "ASSIGNED",
+  "ownerName": "Alice",
+  "synNumber": "SYN-001",
+  "notes": "Primary workstation"
+}
+
+### Update IP
+PATCH http://localhost:4000/ips/1
+Content-Type: application/json
+
+{
+  "status": "UNASSIGNED",
+  "ownerName": "Bob"
+}
+
+### Delete IP
+DELETE http://localhost:4000/ips/1
+
+### Assigned IPs
+GET http://localhost:4000/ips/status/assigned
+
+### Unassigned IPs
+GET http://localhost:4000/ips/status/unassigned
+
+### Search IPs
+GET http://localhost:4000/ips/search?q=alice
